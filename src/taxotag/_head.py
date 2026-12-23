@@ -13,7 +13,7 @@ class HeadError(RuntimeError):
 
 def _interpreter_class() -> type:
     try:
-        from ai_edge_litert.interpreter import (  # type: ignore[import-untyped]
+        from ai_edge_litert.interpreter import (  # type: ignore[import-not-found, import-untyped]
             Interpreter,
         )
 
