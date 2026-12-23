@@ -20,9 +20,11 @@ def _interpreter_class() -> type:
         return Interpreter
     except ImportError:
         try:
-            from tensorflow.lite import Interpreter  # type: ignore[import-untyped]
+            from tensorflow.lite import (  # type: ignore[import-untyped]
+                Interpreter as TensorFlowInterpreter,
+            )
 
-            return Interpreter
+            return TensorFlowInterpreter
         except ImportError as error:
             raise HeadError(
                 "Install taxotag[litert] or taxotag[tensorflow] to run inference"
