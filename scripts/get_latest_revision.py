@@ -28,7 +28,8 @@ def get_latest_revision(repo_id: str) -> str:
     # Get tags that start with 'v'
     required = ("gist.tflite", "en/gist.tflite", "en/gist_tokenizer.bin")
     tags = [
-        t.name for t in refs.tags
+        t.name
+        for t in refs.tags
         if t.name.startswith("v")
         and all(api.file_exists(repo_id, f, revision=t.name) for f in required)
     ]
